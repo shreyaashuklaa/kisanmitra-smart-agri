@@ -91,14 +91,23 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests -v
 
 ## Screenshots
 
-### Pan-India Dashboard & 5-Day Weather
-![Pan-India Dashboard](docs/screenshots/dashboard.png)
+### Dashboard & Leaf Disease Detection
 
-### Leaf Disease Detection (OpenCV Bounding Boxes)
-![Leaf Disease Detection](docs/screenshots/leaf-check.png)
+| Pan-India Dashboard (`/`) | Leaf Disease Detection (`/disease`) |
+| :---: | :---: |
+| ![Pan-India Dashboard](docs/screenshots/dashboard.png) | ![Leaf Disease Detection](docs/screenshots/leaf-check.png) |
 
-### Pan-India Crop & Budget Planner
-![Crop & Budget Planner](docs/screenshots/crop-planner.png)
+### Crop Planner & Kisan Sahayak
 
-### Multilingual Kisan Sahayak Chatbot
-![Kisan Sahayak Chatbot](docs/screenshots/sahayak.png)
+| Pan-India Crop & Budget Planner (`/recommend`) | Multilingual Kisan Sahayak (`/sahayak`) |
+| :---: | :---: |
+| ![Crop & Budget Planner](docs/screenshots/crop-planner.png) | ![Kisan Sahayak Chatbot](docs/screenshots/sahayak.png) |
+
+## Measured Model Metrics
+
+| Model | Dataset / Scope | Metric | Result |
+| :--- | :--- | :--- | :--- |
+| **Leaf Disease Classifier** (`train_leaf_cv.py`) | OpenCV HSV/Lesion + RandomForest (5 classes) | Test Accuracy / Macro F1 | `98.94%` / `98.94%` |
+| **Livestock Health** (`train_livestock.py`) | Symptom-based RandomForest (6 conditions) | Test Accuracy / Macro F1 | `98.33%` / `98.33%` |
+| **Pan-India Crop Planner** (`train_recommender.py`) | 20 crops × 15 ICAR zones (8,755 train samples) | Test Accuracy / Macro F1 | `66.01%` / `60.37%` |
+| **Backend Automated Suite** (`pytest`) | Auth, Marketplace, ML APIs, 9 States + Edge Cases | Passing Tests | `17 / 17 PASSED` |
