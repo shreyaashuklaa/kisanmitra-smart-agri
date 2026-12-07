@@ -90,8 +90,15 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests -v
 - **Pan-India Crop Planner:** `python backend/ml_training/train_recommender.py` (`66.01%` test accuracy across 20 crops & 15 ICAR zones)
 
 ## Screenshots
-Place screenshots in `docs/screenshots/` to display them here:
-- `docs/screenshots/dashboard.png` — Pan-India Dashboard & 5-day Weather
-- `docs/screenshots/leaf-check.png` — Leaf Disease Detection with Bounding Boxes
-- `docs/screenshots/crop-planner.png` — Pan-India Crop & Budget Planner
-- `docs/screenshots/sahayak.png` — Multilingual Kisan Sahayak Chatbot
+
+### Pan-India Dashboard & 5-Day Weather
+![Pan-India Dashboard](docs/screenshots/dashboard.png)
+
+### Leaf Disease Detection (OpenCV Bounding Boxes)
+![Leaf Disease Detection](docs/screenshots/leaf-check.png)
+
+### Pan-India Crop & Budget Planner
+![Crop & Budget Planner](docs/screenshots/crop-planner.png)
+
+### Multilingual Kisan Sahayak Chatbot
+![Kisan Sahayak Chatbot](docs/screenshots/sahayak.png)
