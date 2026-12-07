@@ -1,0 +1,29 @@
+{
+  "model_type": "Symptom-based RandomForestClassifier (no image dataset used)",
+  "accuracy": 0.9833,
+  "precision_macro": 0.9848,
+  "recall_macro": 0.9833,
+  "f1_macro": 0.9833,
+  "symptoms": [
+    "high_fever",
+    "mouth_blisters",
+    "excessive_salivation",
+    "lameness_hoof_lesions",
+    "udder_swelling",
+    "clotted_milk",
+    "skin_nodules",
+    "nasal_discharge",
+    "bloated_abdomen",
+    "loss_of_appetite",
+    "diarrhea",
+    "labored_breathing"
+  ],
+  "classes": [
+    "Foot and Mouth Disease (FMD)",
+    "Mastitis",
+    "Lumpy Skin Disease (LSD)",
+    "Haemorrhagic Septicaemia (HS)",
+    "Bloat (Tympany)",
+    "Parasitic Gastroenteritis"
+  ]
+}

@@ -1,0 +1,17 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-JWT-Extended==4.6.0
+Flask-Bcrypt==1.0.1
+Flask-Cors==4.0.1
+python-dotenv==1.0.1
+psycopg2-binary==2.9.9
+Werkzeug==3.0.3
+requests==2.32.3
+numpy==1.26.4
+scikit-learn==1.5.1
+joblib==1.4.2
+opencv-python-headless==4.10.0.84
+Pillow==10.4.0
+pytest==8.3.2
+# TensorFlow is optional at runtime if running without GPU/large wheel;
+# install tensorflow==2.16.1 for local CNN training & inference.
