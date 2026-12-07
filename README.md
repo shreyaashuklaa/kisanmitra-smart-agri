@@ -72,3 +72,26 @@ backend\.venv\Scripts\python.exe -m pytest backend\tests -v
 - `GET /api/schemes`
 - `POST /api/chatbot/ask`
 - `GET /api/dashboard/summary`
+
+## Crop Disease Detection & ML Training
+
+### 1. OpenCV Lesion Detection + RandomForest (Active by Default)
+- **Script:** `backend/ml_training/train_leaf_cv.py`
+- **How it works:** Extracts HSV color ratios (green, yellow, brown, dark, white) + Canny edge density from `224x224` leaf images and classifies into 5 classes (`98.94%` test accuracy).
+- **Bounding-Box Annotation:** `annotate_leaf_lesions()` in `backend/app/ml/crop_disease.py` detects infected lesion contours and draws yellow bounding boxes with the predicted disease label.
+
+### 2. MobileNetV2 Transfer Learning (PlantVillage)
+- **Local Training:** `python backend/ml_training/train_crop_disease.py --data_dir /path/to/PlantVillage`
+- **Google Colab Fallback:** Open `backend/ml_training/Crop_Disease_Colab.ipynb`, train on T4 GPU, and place `crop_disease_mobilenetv2.keras` + `disease_metrics.json` in `backend/ml_training/artifacts/`.
+- **Offline Mobile Export (TFLite):** `python backend/ml_training/export_tflite.py`
+
+### 3. Other Trained Models
+- **Livestock Health:** `python backend/ml_training/train_livestock.py` (`98.33%` test accuracy)
+- **Pan-India Crop Planner:** `python backend/ml_training/train_recommender.py` (`66.01%` test accuracy across 20 crops & 15 ICAR zones)
+
+## Screenshots
+Place screenshots in `docs/screenshots/` to display them here:
+- `docs/screenshots/dashboard.png` — Pan-India Dashboard & 5-day Weather
+- `docs/screenshots/leaf-check.png` — Leaf Disease Detection with Bounding Boxes
+- `docs/screenshots/crop-planner.png` — Pan-India Crop & Budget Planner
+- `docs/screenshots/sahayak.png` — Multilingual Kisan Sahayak Chatbot
