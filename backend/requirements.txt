@@ -15,3 +15,4 @@ Pillow==10.4.0
 pytest==8.3.2
 # TensorFlow is optional at runtime if running without GPU/large wheel;
 # install tensorflow==2.16.1 for local CNN training & inference.
+gunicorn==22.0.0
