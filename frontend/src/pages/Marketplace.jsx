@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
-import { Plus, Search, Store, Check, X, ShoppingBag } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Plus, Search, Store, Check, X, ShoppingBag, Trash2, Mic } from "lucide-react";
 import { apiRequest, UPLOADS_BASE } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../components/ui/Toast";
 import EmptyState from "../components/ui/EmptyState";
+import { isSpeechRecognitionSupported, startListening } from "../utils/speech";
 
 const CATEGORIES = ["All", "Grains", "Pulses", "Oilseeds", "Vegetables", "Dairy"];
 
 export default function Marketplace() {
   const { user } = useAuth();
+  const { t, i18n } = useTranslation();
   const { showToast } = useToast();
   const [listings, setListings] = useState([]);
   const [orders, setOrders] = useState([]);
@@ -49,11 +52,6 @@ export default function Marketplace() {
     loadData().catch(() => {});
   }, [category]);
 
-  const handleSearch = (e) => {
-    e.preventDefault();
-    loadData().catch(() => {});
-  };
-
   const handleCreateListing = async (e) => {
     e.preventDefault();
     try {
@@ -62,20 +60,18 @@ export default function Marketplace() {
       if (imageFile) fd.append("image", imageFile);
 
       await apiRequest("/marketplace/listings", { method: "POST", body: fd });
-      showToast("Listing published to Mandi!");
+      showToast("Listing published!");
       setShowCreate(false);
-      setNewListing({
-        title: "",
-        crop_name: "",
-        category: "Grains",
-        quantity_kg: "",
-        price_per_kg: "",
-        state: user?.state || "Madhya Pradesh",
-        district: user?.district || "",
-        mandi_name: "",
-        description: "",
-      });
-      setImageFile(null);
+      loadData();
+    } catch (err) {
+      showToast(err.message, "error");
+    }
+  };
+
+  const handleDeleteListing = async (id) => {
+    try {
+      await apiRequest(`/marketplace/listings/${id}`, { method: "DELETE" });
+      showToast("Listing removed.");
       loadData();
     } catch (err) {
       showToast(err.message, "error");
@@ -93,7 +89,7 @@ export default function Marketplace() {
           message: orderMsg,
         }),
       });
-      showToast("Order inquiry sent to farmer!");
+      showToast("Order inquiry sent!");
       setOrderModal(null);
       setOrderMsg("");
       loadData();
@@ -119,18 +115,16 @@ export default function Marketplace() {
     <div className="space-y-7">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-soil">Direct Mandi Marketplace</h1>
-          <p className="text-sm text-soil-muted mt-1">
-            Connect directly with farmers and mandi buyers with transparent per-kg pricing.
-          </p>
+          <h1 className="font-serif text-3xl font-bold text-soil">{t("marketplace.title")}</h1>
+          <p className="text-sm text-soil-muted mt-1">{t("marketplace.subtitle")}</p>
         </div>
         {(user?.role === "farmer" || user?.role === "admin") && (
           <button
             onClick={() => setShowCreate((v) => !v)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-leaf text-cream text-sm font-semibold hover:bg-leaf-dark"
+            className="btn-tap inline-flex items-center gap-2 px-5 rounded-xl bg-leaf text-cream text-sm font-semibold hover:bg-leaf-dark"
           >
-            <Plus className="w-4 h-4" />
-            <span>{showCreate ? "Close Form" : "Post Harvest"}</span>
+            <Plus className="w-5 h-5" />
+            <span>{showCreate ? t("marketplace.closeForm") : t("marketplace.postHarvest")}</span>
           </button>
         )}
       </div>
@@ -138,28 +132,27 @@ export default function Marketplace() {
       {showCreate && (
         <form
           onSubmit={handleCreateListing}
-          className="bg-white border border-soil-border rounded-2xl p-6 space-y-4"
+          className="bg-surface border border-soil-border rounded-2xl p-6 space-y-4"
         >
-          <h2 className="font-serif text-xl font-bold text-soil">New Harvest Listing</h2>
           <div className="grid sm:grid-cols-3 gap-4">
             <input
               required
               placeholder="Listing title (e.g. Sharbati Wheat)"
               value={newListing.title}
               onChange={(e) => setNewListing({ ...newListing, title: e.target.value })}
-              className="px-3.5 py-2.5 rounded-xl border border-soil-border bg-cream/40"
+              className="px-3.5 py-3 rounded-xl border border-soil-border bg-cream text-soil"
             />
             <input
               required
               placeholder="Crop name (e.g. Wheat)"
               value={newListing.crop_name}
               onChange={(e) => setNewListing({ ...newListing, crop_name: e.target.value })}
-              className="px-3.5 py-2.5 rounded-xl border border-soil-border bg-cream/40"
+              className="px-3.5 py-3 rounded-xl border border-soil-border bg-cream text-soil"
             />
             <select
               value={newListing.category}
               onChange={(e) => setNewListing({ ...newListing, category: e.target.value })}
-              className="px-3.5 py-2.5 rounded-xl border border-soil-border bg-cream/40"
+              className="px-3.5 py-3 rounded-xl border border-soil-border bg-cream text-soil"
             >
               {CATEGORIES.filter((c) => c !== "All").map((c) => (
                 <option key={c}>{c}</option>
@@ -173,7 +166,7 @@ export default function Marketplace() {
               placeholder="Quantity (kg)"
               value={newListing.quantity_kg}
               onChange={(e) => setNewListing({ ...newListing, quantity_kg: e.target.value })}
-              className="px-3.5 py-2.5 rounded-xl border border-soil-border bg-cream/40"
+              className="px-3.5 py-3 rounded-xl border border-soil-border bg-cream text-soil"
             />
             <input
               required
@@ -182,28 +175,28 @@ export default function Marketplace() {
               placeholder="Price / kg (₹)"
               value={newListing.price_per_kg}
               onChange={(e) => setNewListing({ ...newListing, price_per_kg: e.target.value })}
-              className="px-3.5 py-2.5 rounded-xl border border-soil-border bg-cream/40"
+              className="px-3.5 py-3 rounded-xl border border-soil-border bg-cream text-soil"
             />
             <input
               required
               placeholder="District"
               value={newListing.district}
               onChange={(e) => setNewListing({ ...newListing, district: e.target.value })}
-              className="px-3.5 py-2.5 rounded-xl border border-soil-border bg-cream/40"
+              className="px-3.5 py-3 rounded-xl border border-soil-border bg-cream text-soil"
             />
             <input
               placeholder="Mandi name (optional)"
               value={newListing.mandi_name}
               onChange={(e) => setNewListing({ ...newListing, mandi_name: e.target.value })}
-              className="px-3.5 py-2.5 rounded-xl border border-soil-border bg-cream/40"
+              className="px-3.5 py-3 rounded-xl border border-soil-border bg-cream text-soil"
             />
           </div>
           <div className="grid sm:grid-cols-2 gap-4 items-center">
             <input
-              placeholder="Short description (moisture, grade, packaging)"
+              placeholder="Short description"
               value={newListing.description}
               onChange={(e) => setNewListing({ ...newListing, description: e.target.value })}
-              className="px-3.5 py-2.5 rounded-xl border border-soil-border bg-cream/40"
+              className="px-3.5 py-3 rounded-xl border border-soil-border bg-cream text-soil"
             />
             <input
               type="file"
@@ -214,68 +207,85 @@ export default function Marketplace() {
           </div>
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-leaf text-cream font-semibold hover:bg-leaf-dark"
+            className="btn-tap px-6 rounded-xl bg-leaf text-cream font-semibold hover:bg-leaf-dark"
           >
-            Publish Listing
+            {t("marketplace.postHarvest")}
           </button>
         </form>
       )}
 
-      {/* Search & Category Filter */}
+      {/* Search & Category */}
       <div className="flex flex-col sm:flex-row gap-3">
-        <form onSubmit={handleSearch} className="flex-1 flex gap-2">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            loadData();
+          }}
+          className="flex-1 flex gap-2"
+        >
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-soil-muted absolute left-3.5 top-3.5" />
+            <Search className="w-4 h-4 text-soil-muted absolute left-3.5 top-4" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search crop, district, or mandi..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-soil-border bg-white"
+              placeholder={t("marketplace.searchPlaceholder")}
+              className="w-full pl-10 pr-4 py-3 rounded-xl border border-soil-border bg-surface text-soil"
             />
           </div>
+          {isSpeechRecognitionSupported() && (
+            <button
+              type="button"
+              onClick={() => startListening({ lang: i18n.language, onResult: setQ })}
+              className="px-3.5 rounded-xl border border-soil-border bg-surface text-soil"
+              aria-label={t("app.voiceInput")}
+            >
+              <Mic className="w-5 h-5" />
+            </button>
+          )}
           <button
             type="submit"
-            className="px-4 py-2.5 rounded-xl bg-oat border border-soil-border font-medium text-sm hover:bg-turmeric-light"
+            className="px-4 py-3 rounded-xl bg-oat border border-soil-border font-medium text-sm"
           >
-            Search
+            {t("marketplace.searchBtn")}
           </button>
         </form>
-        <div className="flex gap-1.5 overflow-x-auto pb-1">
-          {CATEGORIES.map((c) => (
-            <button
-              key={c}
-              onClick={() => setCategory(c)}
-              className={`px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap border ${
-                category === c
-                  ? "bg-leaf text-cream border-leaf"
-                  : "bg-white text-soil-muted border-soil-border hover:bg-oat"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
       </div>
 
-      {/* Listings */}
+      <div className="flex gap-1.5 overflow-x-auto pb-1">
+        {CATEGORIES.map((c) => (
+          <button
+            key={c}
+            onClick={() => setCategory(c)}
+            className={`px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap border ${
+              category === c
+                ? "bg-leaf text-cream border-leaf"
+                : "bg-surface text-soil-muted border-soil-border"
+            }`}
+          >
+            {c}
+          </button>
+        ))}
+      </div>
+
       {listings.length === 0 ? (
         <EmptyState
           icon={Store}
-          title="No listings match your filter"
-          description="Try clearing the search or switching category."
+          title={t("marketplace.noListings")}
+          description={t("marketplace.subtitle")}
         />
       ) : (
         <div className="grid md:grid-cols-2 gap-5">
           {listings.map((item) => (
             <div
               key={item.id}
-              className="bg-white border border-soil-border rounded-2xl p-5 flex flex-col justify-between gap-4"
+              className="bg-surface border border-soil-border rounded-2xl p-5 flex flex-col justify-between gap-4"
             >
               <div className="flex gap-4">
                 {item.image_path && (
                   <img
                     src={`${UPLOADS_BASE}${item.image_path}`}
                     alt={item.title}
+                    loading="lazy"
                     className="w-24 h-24 rounded-xl object-cover shrink-0 border border-soil-border"
                   />
                 )}
@@ -290,7 +300,6 @@ export default function Marketplace() {
                   </div>
                   <p className="text-xs text-soil-muted mt-0.5">
                     {item.farmer_name} • {item.district}, {item.state}
-                    {item.mandi_name ? ` (${item.mandi_name})` : ""}
                   </p>
                   {item.description && (
                     <p className="text-sm text-soil-muted mt-2 line-clamp-2">{item.description}</p>
@@ -304,16 +313,24 @@ export default function Marketplace() {
                     ₹{item.price_per_kg}/kg
                   </span>
                   <span className="text-xs text-soil-muted ml-2">
-                    ({item.quantity_kg} kg available)
+                    ({item.quantity_kg} {t("marketplace.available")})
                   </span>
                 </div>
-                {item.farmer_id !== user?.id && (
+                {item.farmer_id === user?.id ? (
+                  <button
+                    onClick={() => handleDeleteListing(item.id)}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-red-500/10 text-red-600 text-xs font-semibold"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                    <span>{t("marketplace.delete")}</span>
+                  </button>
+                ) : (
                   <button
                     onClick={() => setOrderModal(item)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-turmeric text-soil text-sm font-semibold hover:bg-turmeric-dark hover:text-cream transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-turmeric text-soil text-sm font-semibold"
                   >
                     <ShoppingBag className="w-4 h-4" />
-                    <span>Send Inquiry</span>
+                    <span>{t("marketplace.sendInquiry")}</span>
                   </button>
                 )}
               </div>
@@ -322,11 +339,12 @@ export default function Marketplace() {
         </div>
       )}
 
-      {/* Orders Section */}
       {orders.length > 0 && (
-        <div className="bg-white border border-soil-border rounded-2xl p-6">
+        <div className="bg-surface border border-soil-border rounded-2xl p-6">
           <h2 className="font-serif text-xl font-bold text-soil mb-4">
-            {user?.role === "farmer" ? "Incoming Buyer Orders" : "Your Sent Inquiries"}
+            {user?.role === "farmer"
+              ? t("marketplace.incomingOrders")
+              : t("marketplace.yourOrders")}
           </h2>
           <div className="divide-y divide-soil-border">
             {orders.map((o) => (
@@ -340,7 +358,7 @@ export default function Marketplace() {
                     {Number(o.total_price).toLocaleString("en-IN")})
                   </p>
                   <p className="text-xs text-soil-muted">
-                    Buyer: {o.buyer_name} {o.message ? `• "${o.message}"` : ""}
+                    {o.buyer_name} {o.message ? `• "${o.message}"` : ""}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -351,15 +369,15 @@ export default function Marketplace() {
                     <>
                       <button
                         onClick={() => handleOrderStatus(o.id, "accepted")}
-                        className="p-1.5 rounded-lg bg-leaf-light text-leaf-dark hover:bg-leaf hover:text-cream"
-                        title="Accept"
+                        className="p-2 rounded-lg bg-leaf-light text-leaf-dark"
+                        aria-label="Accept"
                       >
                         <Check className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleOrderStatus(o.id, "rejected")}
-                        className="p-1.5 rounded-lg bg-red-50 text-red-700 hover:bg-red-600 hover:text-white"
-                        title="Reject"
+                        className="p-2 rounded-lg bg-red-500/10 text-red-600"
+                        aria-label="Reject"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -372,19 +390,13 @@ export default function Marketplace() {
         </div>
       )}
 
-      {/* Order Modal */}
       {orderModal && (
-        <div className="fixed inset-0 bg-soil/50 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
           <form
             onSubmit={handlePlaceOrder}
-            className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 border border-soil-border"
+            className="bg-surface rounded-2xl max-w-md w-full p-6 space-y-4 border border-soil-border"
           >
-            <h3 className="font-serif text-xl font-bold text-soil">
-              Order: {orderModal.title}
-            </h3>
-            <p className="text-sm text-soil-muted">
-              Price: ₹{orderModal.price_per_kg}/kg • Available: {orderModal.quantity_kg} kg
-            </p>
+            <h3 className="font-serif text-xl font-bold text-soil">{orderModal.title}</h3>
             <div>
               <label className="block text-sm font-medium text-soil mb-1">Quantity (kg)</label>
               <input
@@ -394,32 +406,31 @@ export default function Marketplace() {
                 required
                 value={orderQty}
                 onChange={(e) => setOrderQty(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-soil-border"
+                className="w-full px-3.5 py-3 rounded-xl border border-soil-border bg-cream text-soil"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-soil mb-1">Message to Farmer</label>
+              <label className="block text-sm font-medium text-soil mb-1">Message</label>
               <textarea
                 rows={3}
                 value={orderMsg}
                 onChange={(e) => setOrderMsg(e.target.value)}
-                placeholder="Pickup date or delivery details..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-soil-border"
+                className="w-full px-3.5 py-3 rounded-xl border border-soil-border bg-cream text-soil"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setOrderModal(null)}
-                className="px-4 py-2 rounded-xl border border-soil-border text-sm font-medium"
+                className="px-4 py-2.5 rounded-xl border border-soil-border text-sm font-medium"
               >
-                Cancel
+                {t("marketplace.closeForm")}
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-leaf text-cream text-sm font-semibold"
+                className="px-5 py-2.5 rounded-xl bg-leaf text-cream text-sm font-semibold"
               >
-                Send Order
+                {t("marketplace.sendInquiry")}
               </button>
             </div>
           </form>

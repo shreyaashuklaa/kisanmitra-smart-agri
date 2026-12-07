@@ -38,7 +38,7 @@ export default function Register() {
 
   return (
     <div className="min-h-screen bg-cream flex items-center justify-center px-4 py-10">
-      <div className="max-w-lg w-full bg-white border border-soil-border rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div className="max-w-lg w-full bg-surface border border-soil-border rounded-2xl p-6 sm:p-8 shadow-sm">
         <Logo />
         <h1 className="font-serif text-2xl font-bold text-soil mt-6">Create your account</h1>
         <p className="text-sm text-soil-muted mt-1">

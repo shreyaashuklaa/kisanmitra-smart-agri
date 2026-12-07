@@ -1,0 +1,222 @@
+[
+  {
+    "crop": "Wheat",
+    "zones": ["Trans-Gangetic", "Upper Gangetic", "Middle Gangetic", "Central Plateau", "Gujarat Plains", "Western Dry"],
+    "seasons": ["Rabi"],
+    "soils": ["Alluvial", "Black", "Loamy", "Clayey"],
+    "water": ["Medium", "High"],
+    "cost": {"seed": 2200, "fertilizer": 3800, "labor": 3500, "irrigation": 2000, "other": 1000},
+    "yield_qtl_acre": {"min": 14, "max": 22},
+    "price_qtl": {"min": 2275, "max": 2850, "msp": 2275},
+    "risk": "Late heat in March can shrink grain weight."
+  },
+  {
+    "crop": "Paddy (Rice)",
+    "zones": ["Trans-Gangetic", "Upper Gangetic", "Middle Gangetic", "Lower Gangetic", "East Coast Plains", "West Coast Plains", "Eastern Plateau", "Southern Plateau", "Eastern Himalayan"],
+    "seasons": ["Kharif", "Rabi"],
+    "soils": ["Alluvial", "Clayey", "Loamy", "Laterite"],
+    "water": ["High", "Medium"],
+    "cost": {"seed": 1800, "fertilizer": 4200, "labor": 5500, "irrigation": 3200, "other": 1300},
+    "yield_qtl_acre": {"min": 18, "max": 26},
+    "price_qtl": {"min": 2300, "max": 3200, "msp": 2300},
+    "risk": "High water demand; blast and stem borer risk in humid spells."
+  },
+  {
+    "crop": "Soybean",
+    "zones": ["Central Plateau", "Western Plateau", "Southern Plateau"],
+    "seasons": ["Kharif"],
+    "soils": ["Black", "Loamy", "Red"],
+    "water": ["Medium", "Low"],
+    "cost": {"seed": 2600, "fertilizer": 2400, "labor": 3200, "irrigation": 1200, "other": 1400},
+    "yield_qtl_acre": {"min": 7, "max": 11},
+    "price_qtl": {"min": 4200, "max": 4900, "msp": 4892},
+    "risk": "Sensitive to waterlogging and pod-borer attack."
+  },
+  {
+    "crop": "Cotton",
+    "zones": ["Western Plateau", "Central Plateau", "Gujarat Plains", "Southern Plateau", "Trans-Gangetic"],
+    "seasons": ["Kharif"],
+    "soils": ["Black", "Alluvial", "Red"],
+    "water": ["Medium", "High"],
+    "cost": {"seed": 2400, "fertilizer": 4500, "labor": 6500, "irrigation": 2200, "other": 2400},
+    "yield_qtl_acre": {"min": 8, "max": 13},
+    "price_qtl": {"min": 6500, "max": 7521, "msp": 7121},
+    "risk": "Pink bollworm and whitefly risk; price fluctuates with export demand."
+  },
+  {
+    "crop": "Chickpea (Chana)",
+    "zones": ["Central Plateau", "Western Plateau", "Western Dry", "Upper Gangetic", "Southern Plateau"],
+    "seasons": ["Rabi"],
+    "soils": ["Black", "Sandy", "Loamy", "Red"],
+    "water": ["Low", "Medium"],
+    "cost": {"seed": 2200, "fertilizer": 1800, "labor": 2800, "irrigation": 1000, "other": 1200},
+    "yield_qtl_acre": {"min": 6, "max": 10},
+    "price_qtl": {"min": 5200, "max": 6200, "msp": 5440},
+    "risk": "Pod borer and wilt risk if winter rain is heavy."
+  },
+  {
+    "crop": "Mustard",
+    "zones": ["Western Dry", "Trans-Gangetic", "Upper Gangetic", "Central Plateau", "Lower Gangetic"],
+    "seasons": ["Rabi"],
+    "soils": ["Sandy", "Alluvial", "Loamy"],
+    "water": ["Low", "Medium"],
+    "cost": {"seed": 900, "fertilizer": 2400, "labor": 2600, "irrigation": 1500, "other": 1100},
+    "yield_qtl_acre": {"min": 6, "max": 10},
+    "price_qtl": {"min": 5400, "max": 6100, "msp": 5650},
+    "risk": "Aphid attack during cloudy February weather."
+  },
+  {
+    "crop": "Pearl Millet (Bajra)",
+    "zones": ["Western Dry", "Gujarat Plains", "Western Plateau", "Trans-Gangetic"],
+    "seasons": ["Kharif", "Zaid"],
+    "soils": ["Sandy", "Desert", "Red", "Loamy"],
+    "water": ["Low"],
+    "cost": {"seed": 800, "fertilizer": 1600, "labor": 2500, "irrigation": 800, "other": 900},
+    "yield_qtl_acre": {"min": 8, "max": 13},
+    "price_qtl": {"min": 2300, "max": 2700, "msp": 2625},
+    "risk": "Drought-hardy; bird damage near harvest."
+  },
+  {
+    "crop": "Maize",
+    "zones": ["Southern Plateau", "Central Plateau", "Middle Gangetic", "Western Himalayan", "Eastern Himalayan", "Eastern Plateau"],
+    "seasons": ["Kharif", "Rabi", "Zaid"],
+    "soils": ["Red", "Loamy", "Alluvial", "Black"],
+    "water": ["Medium"],
+    "cost": {"seed": 2000, "fertilizer": 3200, "labor": 3400, "irrigation": 1600, "other": 1300},
+    "yield_qtl_acre": {"min": 14, "max": 22},
+    "price_qtl": {"min": 2090, "max": 2450, "msp": 2225},
+    "risk": "Fall armyworm risk in early vegetative stage."
+  },
+  {
+    "crop": "Groundnut",
+    "zones": ["Gujarat Plains", "Southern Plateau", "East Coast Plains", "Western Plateau", "Western Dry"],
+    "seasons": ["Kharif", "Zaid"],
+    "soils": ["Red", "Sandy", "Loamy", "Laterite"],
+    "water": ["Low", "Medium"],
+    "cost": {"seed": 4200, "fertilizer": 2400, "labor": 4000, "irrigation": 1500, "other": 1200},
+    "yield_qtl_acre": {"min": 8, "max": 13},
+    "price_qtl": {"min": 5800, "max": 6800, "msp": 6783},
+    "risk": "Needs well-drained soil; tikka leaf spot in humid weather."
+  },
+  {
+    "crop": "Sugarcane",
+    "zones": ["Upper Gangetic", "Western Plateau", "Southern Plateau", "East Coast Plains", "Trans-Gangetic"],
+    "seasons": ["Kharif", "Rabi"],
+    "soils": ["Alluvial", "Black", "Loamy"],
+    "water": ["High"],
+    "cost": {"seed": 6500, "fertilizer": 6500, "labor": 11000, "irrigation": 5000, "other": 3000},
+    "yield_qtl_acre": {"min": 320, "max": 450},
+    "price_qtl": {"min": 315, "max": 360, "msp": 340},
+    "risk": "12-month crop with high water need; mill payment delays possible."
+  },
+  {
+    "crop": "Jute",
+    "zones": ["Lower Gangetic", "Middle Gangetic", "Eastern Himalayan"],
+    "seasons": ["Kharif"],
+    "soils": ["Alluvial", "Loamy", "Clayey"],
+    "water": ["High", "Medium"],
+    "cost": {"seed": 900, "fertilizer": 2200, "labor": 6000, "irrigation": 1200, "other": 1200},
+    "yield_qtl_acre": {"min": 10, "max": 14},
+    "price_qtl": {"min": 4800, "max": 5400, "msp": 5335},
+    "risk": "Requires standing water for retting after harvest."
+  },
+  {
+    "crop": "Coconut",
+    "zones": ["West Coast Plains", "East Coast Plains", "Island", "Southern Plateau"],
+    "seasons": ["Kharif", "Rabi", "Zaid"],
+    "soils": ["Laterite", "Sandy", "Alluvial", "Red"],
+    "water": ["Medium", "High"],
+    "cost": {"seed": 3000, "fertilizer": 4000, "labor": 5500, "irrigation": 2500, "other": 1500},
+    "yield_qtl_acre": {"min": 35, "max": 55},
+    "price_qtl": {"min": 2800, "max": 3600, "msp": 3100},
+    "risk": "Rhinoceros beetle and bud rot in heavy monsoon."
+  },
+  {
+    "crop": "Black Pepper",
+    "zones": ["West Coast Plains", "Eastern Himalayan", "Island"],
+    "seasons": ["Kharif", "Rabi"],
+    "soils": ["Laterite", "Loamy", "Red"],
+    "water": ["High", "Medium"],
+    "cost": {"seed": 4500, "fertilizer": 3800, "labor": 6500, "irrigation": 2000, "other": 1800},
+    "yield_qtl_acre": {"min": 3, "max": 5},
+    "price_qtl": {"min": 48000, "max": 62000, "msp": 0},
+    "risk": "Quick wilt disease in waterlogged soils; market price varies."
+  },
+  {
+    "crop": "Cardamom",
+    "zones": ["West Coast Plains", "Eastern Himalayan"],
+    "seasons": ["Kharif", "Rabi"],
+    "soils": ["Laterite", "Loamy", "Mountain"],
+    "water": ["High", "Medium"],
+    "cost": {"seed": 6000, "fertilizer": 5000, "labor": 9000, "irrigation": 2500, "other": 2500},
+    "yield_qtl_acre": {"min": 1.2, "max": 2.2},
+    "price_qtl": {"min": 110000, "max": 165000, "msp": 0},
+    "risk": "Needs shade and cool hills; sensitive to dry spells."
+  },
+  {
+    "crop": "Ragi (Finger Millet)",
+    "zones": ["Southern Plateau", "East Coast Plains", "Eastern Plateau", "Western Himalayan"],
+    "seasons": ["Kharif"],
+    "soils": ["Red", "Laterite", "Sandy", "Loamy"],
+    "water": ["Low"],
+    "cost": {"seed": 700, "fertilizer": 1500, "labor": 3000, "irrigation": 600, "other": 800},
+    "yield_qtl_acre": {"min": 7, "max": 11},
+    "price_qtl": {"min": 3800, "max": 4300, "msp": 4290},
+    "risk": "Very drought-resilient; low input risk."
+  },
+  {
+    "crop": "Pigeon Pea (Tur / Arhar)",
+    "zones": ["Western Plateau", "Central Plateau", "Southern Plateau", "Upper Gangetic", "Eastern Plateau"],
+    "seasons": ["Kharif"],
+    "soils": ["Black", "Red", "Loamy"],
+    "water": ["Low", "Medium"],
+    "cost": {"seed": 1400, "fertilizer": 1800, "labor": 3200, "irrigation": 900, "other": 1100},
+    "yield_qtl_acre": {"min": 5, "max": 8},
+    "price_qtl": {"min": 6800, "max": 7600, "msp": 7550},
+    "risk": "Pod borer at flowering; frost sensitive in north."
+  },
+  {
+    "crop": "Green Gram (Moong)",
+    "zones": ["Western Dry", "Central Plateau", "Trans-Gangetic", "Upper Gangetic", "East Coast Plains", "Southern Plateau"],
+    "seasons": ["Zaid", "Kharif"],
+    "soils": ["Sandy", "Loamy", "Alluvial", "Black", "Red"],
+    "water": ["Low", "Medium"],
+    "cost": {"seed": 1600, "fertilizer": 1400, "labor": 2400, "irrigation": 1200, "other": 800},
+    "yield_qtl_acre": {"min": 3.5, "max": 5.5},
+    "price_qtl": {"min": 7500, "max": 8682, "msp": 8682},
+    "risk": "Short 65-day crop; yellow mosaic virus risk."
+  },
+  {
+    "crop": "Apple",
+    "zones": ["Western Himalayan"],
+    "seasons": ["Zaid", "Kharif"],
+    "soils": ["Mountain", "Loamy"],
+    "water": ["Medium"],
+    "cost": {"seed": 8000, "fertilizer": 6000, "labor": 12000, "irrigation": 2500, "other": 3500},
+    "yield_qtl_acre": {"min": 40, "max": 70},
+    "price_qtl": {"min": 4500, "max": 7500, "msp": 0},
+    "risk": "Hailstorms and apple scab; requires chilling hours."
+  },
+  {
+    "crop": "Off-Season Peas / Vegetables",
+    "zones": ["Western Himalayan", "Eastern Himalayan"],
+    "seasons": ["Zaid", "Kharif"],
+    "soils": ["Mountain", "Loamy"],
+    "water": ["Medium"],
+    "cost": {"seed": 3500, "fertilizer": 3000, "labor": 5500, "irrigation": 1500, "other": 1500},
+    "yield_qtl_acre": {"min": 25, "max": 40},
+    "price_qtl": {"min": 2500, "max": 4200, "msp": 0},
+    "risk": "Perishable; needs quick road access to mandi."
+  },
+  {
+    "crop": "Watermelon / Muskmelon",
+    "zones": ["Trans-Gangetic", "Upper Gangetic", "Middle Gangetic", "Central Plateau", "Western Dry", "Gujarat Plains"],
+    "seasons": ["Zaid"],
+    "soils": ["Sandy", "Alluvial", "Loamy"],
+    "water": ["Medium", "High"],
+    "cost": {"seed": 3200, "fertilizer": 3500, "labor": 4500, "irrigation": 2800, "other": 1500},
+    "yield_qtl_acre": {"min": 80, "max": 120},
+    "price_qtl": {"min": 700, "max": 1200, "msp": 0},
+    "risk": "Fruit fly and sudden summer rain can hurt sweetness."
+  }
+]

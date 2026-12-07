@@ -1,30 +1,39 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        cream: "#FAF7F2",
-        oat: "#F3EDE2",
+        cream: "var(--bg-cream)",
+        surface: "var(--bg-surface)",
+        oat: "var(--bg-oat)",
         leaf: {
-          DEFAULT: "#2F5D3A",
-          dark: "#22452B",
-          light: "#E6EFE8",
+          DEFAULT: "var(--color-leaf)",
+          dark: "var(--color-leaf-dark)",
+          light: "var(--color-leaf-light)",
         },
         turmeric: {
-          DEFAULT: "#D98A16",
-          dark: "#B46F0C",
-          light: "#FDF3E3",
+          DEFAULT: "var(--color-turmeric)",
+          dark: "var(--color-turmeric-dark)",
+          light: "var(--color-turmeric-light)",
         },
         soil: {
-          DEFAULT: "#2C221E",
-          muted: "#5C4D44",
-          border: "#E4DCD0",
+          DEFAULT: "var(--text-soil)",
+          muted: "var(--text-soil-muted)",
+          border: "var(--border-soil)",
         },
       },
       fontFamily: {
-        serif: ["Fraunces", "Georgia", "serif"],
-        sans: ["Mukta", "Inter", "system-ui", "sans-serif"],
+        serif: ["'Baloo 2'", "'Noto Sans Devanagari'", "'Noto Sans Tamil'", "'Noto Sans Telugu'", "sans-serif"],
+        sans: [
+          "'Plus Jakarta Sans'",
+          "'Noto Sans Devanagari'",
+          "'Noto Sans Tamil'",
+          "'Noto Sans Telugu'",
+          "system-ui",
+          "sans-serif",
+        ],
       },
     },
   },

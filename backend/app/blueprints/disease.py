@@ -39,7 +39,8 @@ def predict():
     db.session.add(diag)
     db.session.commit()
 
-    return jsonify({"diagnosis": diag.to_dict()}), 201
+    annotated_rel = rel_path.rsplit(".", 1)[0] + "_annotated.jpg"
+    return jsonify({"diagnosis": diag.to_dict(), "annotated_image_path": annotated_rel}), 201
 
 
 @disease_bp.get("/history")

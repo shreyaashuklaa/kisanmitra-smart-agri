@@ -1,4 +1,7 @@
 {
-  "accuracy": 0.9875,
-  "f1_macro": 0.9861
+  "accuracy": 0.6601,
+  "f1_macro": 0.6037,
+  "train_samples": 8755,
+  "test_samples": 2189,
+  "num_crops": 20
 }

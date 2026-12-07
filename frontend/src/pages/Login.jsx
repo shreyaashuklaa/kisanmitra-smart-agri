@@ -53,7 +53,7 @@ export default function Login() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ramesh@agri.in"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-soil-border bg-white text-soil focus:border-leaf"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-soil-border bg-surface text-soil focus:border-leaf"
               />
             </div>
 
@@ -65,7 +65,7 @@ export default function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-soil-border bg-white text-soil focus:border-leaf"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-soil-border bg-surface text-soil focus:border-leaf"
               />
             </div>
 
@@ -87,14 +87,14 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => fillDemo("ramesh@agri.in", "farmer123")}
-                className="text-xs px-3 py-1.5 rounded-lg bg-white border border-soil-border hover:border-leaf text-soil font-medium"
+                className="text-xs px-3 py-1.5 rounded-lg bg-surface border border-soil-border hover:border-leaf text-soil font-medium"
               >
                 Farmer (Ramesh, MP)
               </button>
               <button
                 type="button"
                 onClick={() => fillDemo("vikram@mandibuyer.in", "buyer123")}
-                className="text-xs px-3 py-1.5 rounded-lg bg-white border border-soil-border hover:border-leaf text-soil font-medium"
+                className="text-xs px-3 py-1.5 rounded-lg bg-surface border border-soil-border hover:border-leaf text-soil font-medium"
               >
                 Buyer (Vikram, Pune)
               </button>

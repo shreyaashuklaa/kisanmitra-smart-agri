@@ -18,6 +18,7 @@ class User(db.Model):
     state = db.Column(db.String(80), nullable=True)
     district = db.Column(db.String(80), nullable=True)
     village = db.Column(db.String(80), nullable=True)
+    crops = db.Column(db.String(255), nullable=True, default="Wheat, Soybean")
     preferred_lang = db.Column(db.String(10), nullable=False, default="en")
     created_at = db.Column(db.DateTime, default=utcnow)
 
@@ -31,6 +32,7 @@ class User(db.Model):
             "state": self.state,
             "district": self.district,
             "village": self.village,
+            "crops": self.crops or "Wheat, Soybean",
             "preferred_lang": self.preferred_lang,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }
@@ -225,4 +227,138 @@ class GovtScheme(db.Model):
             "how_to_apply": self.how_to_apply,
             "official_url": self.official_url,
             "state_scope": self.state_scope,
+        }
+
+
+class ChatMessage(db.Model):
+    __tablename__ = "chat_messages"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
+    role = db.Column(db.String(20), nullable=False)  # user | assistant
+    content = db.Column(db.Text, nullable=False)
+    lang = db.Column(db.String(10), nullable=False, default="en")
+    created_at = db.Column(db.DateTime, default=utcnow)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "role": self.role,
+            "content": self.content,
+            "lang": self.lang,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class CropTask(db.Model):
+    __tablename__ = "crop_tasks"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
+    crop_name = db.Column(db.String(80), nullable=False)
+    task_type = db.Column(db.String(40), nullable=False)  # sowing, fertilizer, irrigation, spraying, harvest
+    title = db.Column(db.String(160), nullable=False)
+    due_date = db.Column(db.String(20), nullable=False)  # YYYY-MM-DD
+    is_done = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=utcnow)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "crop_name": self.crop_name,
+            "task_type": self.task_type,
+            "title": self.title,
+            "due_date": self.due_date,
+            "is_done": self.is_done,
+        }
+
+
+class LedgerEntry(db.Model):
+    __tablename__ = "ledger_entries"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
+    entry_type = db.Column(db.String(20), nullable=False)  # expense | income
+    category = db.Column(db.String(60), nullable=False)  # Seed, Fertilizer, Labor, Sale, etc.
+    crop_name = db.Column(db.String(80), nullable=True)
+    amount_inr = db.Column(db.Float, nullable=False)
+    note = db.Column(db.String(255), nullable=True)
+    entry_date = db.Column(db.String(20), nullable=False)
+    created_at = db.Column(db.DateTime, default=utcnow)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "entry_type": self.entry_type,
+            "category": self.category,
+            "crop_name": self.crop_name,
+            "amount_inr": self.amount_inr,
+            "note": self.note,
+            "entry_date": self.entry_date,
+        }
+
+
+class MandiAlert(db.Model):
+    __tablename__ = "mandi_alerts"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
+    crop_name = db.Column(db.String(80), nullable=False)
+    target_price = db.Column(db.Float, nullable=False)
+    is_triggered = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=utcnow)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "crop_name": self.crop_name,
+            "target_price": self.target_price,
+            "is_triggered": self.is_triggered,
+        }
+
+
+class ForumPost(db.Model):
+    __tablename__ = "forum_posts"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
+    district = db.Column(db.String(80), nullable=False)
+    title = db.Column(db.String(180), nullable=False)
+    body = db.Column(db.Text, nullable=False)
+    image_path = db.Column(db.String(255), nullable=True)
+    is_expert_verified = db.Column(db.Boolean, default=False)
+    created_at = db.Column(db.DateTime, default=utcnow)
+
+    author = db.relationship("User", backref="forum_posts", lazy=True)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "author_name": self.author.name if self.author else "Farmer",
+            "author_role": self.author.role if self.author else "farmer",
+            "district": self.district,
+            "title": self.title,
+            "body": self.body,
+            "image_path": self.image_path,
+            "is_expert_verified": self.is_expert_verified,
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class OrderRating(db.Model):
+    __tablename__ = "order_ratings"
+
+    id = db.Column(db.Integer, primary_key=True)
+    order_id = db.Column(db.Integer, db.ForeignKey("orders.id"), nullable=False, index=True)
+    rater_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    rating = db.Column(db.Integer, nullable=False)  # 1-5
+    review = db.Column(db.String(300), nullable=True)
+    created_at = db.Column(db.DateTime, default=utcnow)
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "order_id": self.order_id,
+            "rating": self.rating,
+            "review": self.review,
         }

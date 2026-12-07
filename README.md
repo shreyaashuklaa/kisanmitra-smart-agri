@@ -13,10 +13,16 @@ A full-stack agricultural platform for Indian crop and livestock farmers: AI cro
 ## Quick Start (Local Dev)
 
 ### 1. Environment
-Copy `.env.example` to `.env` and add your `OPENWEATHER_API_KEY` (optional; dashboard weather will show a setup notice if omitted):
+Copy `.env.example` to `.env` and add:
+- `OPENWEATHER_API_KEY` (optional; dashboard shows clearly labeled demo weather if omitted)
+- `ANTHROPIC_API_KEY` (optional; `/api/chat` falls back to 5-language rule-based FAQ if omitted)
 ```bash
 cp .env.example .env
 ```
+
+### Adding a New Language
+1. Create `frontend/src/i18n/<code>.json` (copy `en.json` as template).
+2. Register the language in `frontend/src/i18n/index.js` (`resources` and `LANGUAGES`).
 
 ### 2. Backend
 ```bash

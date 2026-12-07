@@ -26,22 +26,32 @@ def create_app(config_class=Config):
     jwt.init_app(app)
 
     from app.blueprints.auth import auth_bp
+    from app.blueprints.chat import chat_bp
     from app.blueprints.chatbot import chatbot_bp
     from app.blueprints.dashboard import dashboard_bp
     from app.blueprints.disease import disease_bp
     from app.blueprints.livestock import livestock_bp
+    from app.blueprints.mandi import mandi_bp
     from app.blueprints.marketplace import marketplace_bp
+    from app.blueprints.phase1 import phase1_bp
+    from app.blueprints.phase2 import phase2_bp
+    from app.blueprints.phase3 import phase3_bp
     from app.blueprints.recommend import recommend_bp
     from app.blueprints.schemes import schemes_bp
 
     app.register_blueprint(auth_bp)
-    app.register_blueprint(disease_bp)
-    app.register_blueprint(livestock_bp)
-    app.register_blueprint(recommend_bp)
-    app.register_blueprint(marketplace_bp)
-    app.register_blueprint(schemes_bp)
+    app.register_blueprint(chat_bp)
     app.register_blueprint(chatbot_bp)
     app.register_blueprint(dashboard_bp)
+    app.register_blueprint(disease_bp)
+    app.register_blueprint(livestock_bp)
+    app.register_blueprint(mandi_bp)
+    app.register_blueprint(marketplace_bp)
+    app.register_blueprint(phase1_bp)
+    app.register_blueprint(phase2_bp)
+    app.register_blueprint(phase3_bp)
+    app.register_blueprint(recommend_bp)
+    app.register_blueprint(schemes_bp)
 
     @app.get("/api/health")
     def health():

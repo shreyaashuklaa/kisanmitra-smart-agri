@@ -1,0 +1,51 @@
+{
+  "architecture": "OpenCV HSV/Lesion Feature Extractor + RandomForest (PlantVillage MobileNetV2 ready)",
+  "classes": [
+    "Early Blight (Fungal Leaf Spot)",
+    "Healthy Leaf",
+    "Late Blight",
+    "Powdery Mildew",
+    "Yellow Leaf Curl / Chlorosis"
+  ],
+  "accuracy": 0.9894,
+  "precision_macro": 0.9895,
+  "recall_macro": 0.9895,
+  "f1_macro": 0.9894,
+  "confusion_matrix": [
+    [
+      37,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      37,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      37,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      38,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      37
+    ]
+  ]
+}

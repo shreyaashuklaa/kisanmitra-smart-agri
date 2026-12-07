@@ -44,7 +44,7 @@ def register():
         state=state,
         district=district,
         village=village,
-        preferred_lang=preferred_lang if preferred_lang in {"en", "hi"} else "en",
+        preferred_lang=preferred_lang if preferred_lang in {"en", "hi", "mr", "ta", "te"} else "en",
     )
     db.session.add(user)
     db.session.commit()
@@ -77,4 +77,32 @@ def me():
     user = User.query.get(user_id)
     if not user:
         return jsonify({"error": "User not found."}), 404
+    return jsonify({"user": user.to_dict()}), 200
+
+
+@auth_bp.put("/profile")
+@jwt_required()
+def update_profile():
+    user_id = int(get_jwt_identity())
+    user = User.query.get(user_id)
+    if not user:
+        return jsonify({"error": "User not found."}), 404
+
+    data = request.get_json(silent=True) or {}
+    if "name" in data and clean_str(data["name"], 120):
+        user.name = clean_str(data["name"], 120)
+    if "district" in data:
+        user.district = clean_str(data["district"], 80)
+    if "village" in data:
+        user.village = clean_str(data["village"], 80)
+    if "state" in data:
+        user.state = clean_str(data["state"], 80)
+    if "crops" in data:
+        user.crops = clean_str(data["crops"], 255)
+    if "preferred_lang" in data:
+        lang = clean_str(data["preferred_lang"], 10).lower()
+        if lang in {"en", "hi", "mr", "ta", "te"}:
+            user.preferred_lang = lang
+
+    db.session.commit()
     return jsonify({"user": user.to_dict()}), 200
